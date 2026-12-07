@@ -195,16 +195,21 @@ function matchCaseStudies(scope: Scope) {
   }));
 }
 
-/** Features to drop, lowest priority and most expensive first, until the cost fits. */
+/**
+ * Features to move to phase two, lowest priority and most expensive first,
+ * until the midpoint of the cost range fits the budget. Priority-1 features
+ * (accounts, admin) are never deferred: an MVP without them isn't shippable.
+ */
 function mvpFor(scope: Scope, budgetMax: number): Blueprint["mvp"] {
-  const remaining = [...scope.features].sort(
+  const core = scope.features.filter((f) => FEATURE[f].priority === 1);
+  const remaining = scope.features.filter((f) => FEATURE[f].priority > 1).sort(
     (a, b) => FEATURE[b].priority - FEATURE[a].priority || FEATURE[b].pw - FEATURE[a].pw,
   );
   const deferred: FeatureId[] = [];
   while (remaining.length) {
     deferred.push(remaining.shift()!);
-    const s = size({ ...scope, features: remaining });
-    if (s.costInr.high <= budgetMax) {
+    const s = size({ ...scope, features: [...core, ...remaining] });
+    if ((s.costInr.low + s.costInr.high) / 2 <= budgetMax) {
       return { deferred, costInr: s.costInr, weeks: s.weeks };
     }
   }

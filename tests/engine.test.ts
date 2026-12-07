@@ -60,9 +60,11 @@ describe("estimate()", () => {
     });
     expect(["over", "tight"]).toContain(b.budgetFit);
     expect(b.mvp).not.toBeNull();
-    expect(b.mvp!.costInr.high).toBeLessThanOrEqual(1_000_000);
-    // Lowest-priority features are deferred first.
+    expect((b.mvp!.costInr.low + b.mvp!.costInr.high) / 2).toBeLessThanOrEqual(1_000_000);
+    // Lowest-priority features are deferred first; core features never are.
     expect(b.mvp!.deferred[0]).toMatch(/i18n|notifications/);
+    expect(b.mvp!.deferred).not.toContain("auth");
+    expect(b.mvp!.deferred).not.toContain("admin");
   });
 
   it("returns 'unknown' budget fit when the visitor is not sure", () => {
@@ -121,6 +123,11 @@ describe("lead scoring & summary", () => {
   it("scores a vague, over-budget lead lower", () => {
     const vague = submissionSchema.parse({ ...base, service: "saas", features: ["marketplace", "payments", "realtime"], budget: "lt2", stage: "idea", name: "Sam", email: "sam@gmail.com" });
     expect(scoreLead(vague, estimate(vague)).score).toBeLessThan(scoreLead(sub, estimate(sub)).score);
+  });
+
+  it("never rates an anonymous lead with no context as hot, even if budget fits", () => {
+    const anon = submissionSchema.parse({ ...base, service: "growth", features: [], budget: "lt2", timeline: "flexible", name: "Sam", email: "sam@gmail.com" });
+    expect(scoreLead(anon, estimate(anon)).tier).not.toBe("hot");
   });
 
   it("writes a template summary with the first name and range", () => {
