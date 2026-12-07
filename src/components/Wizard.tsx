@@ -69,8 +69,8 @@ function Option({ name, checked, onChange, type = "radio", children, className =
 }) {
   return (
     <label
-      className={`relative flex cursor-pointer rounded-2xl border bg-white p-4 transition hover:border-brand/50 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-50 ${
-        checked ? "border-brand bg-brand-50/60 shadow-[inset_0_0_0_1px_var(--color-brand)]" : "border-line"
+      className={`relative flex cursor-pointer rounded-2xl border p-4 transition hover:border-brand/50 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-50 ${
+        checked ? "border-brand bg-brand-50 shadow-[inset_0_0_0_1px_var(--color-brand)]" : "border-line bg-white"
       } ${className}`}
     >
       <input type={type} name={name} checked={checked} onChange={onChange} className="sr-only" />
