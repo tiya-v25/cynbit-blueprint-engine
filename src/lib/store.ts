@@ -2,7 +2,7 @@ import "server-only";
 import postgres from "postgres";
 import type { Blueprint } from "./engine";
 import type { LeadScore } from "./scoring";
-import type { Scope, Submission } from "./schema";
+import type { Scope } from "./schema";
 
 export const LEAD_STATUSES = ["new", "contacted", "proposal", "won", "lost"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
