@@ -88,8 +88,8 @@ async function Dashboard() {
             {leads.map((l) => (
               <li key={l.id}>
                 <details className="group">
-                  <summary className="grid cursor-pointer list-none grid-cols-[4.5rem_1fr] items-center gap-4 px-5 py-4 hover:bg-mist sm:grid-cols-[4.5rem_1.3fr_1fr_1fr_7rem]">
-                    <span className={`rounded-full px-2.5 py-1 text-center text-xs font-bold ${tierStyle[l.score.tier]}`}>
+                  <summary className="grid cursor-pointer list-none grid-cols-[6.5rem_1fr] items-center gap-4 px-5 py-4 hover:bg-mist sm:grid-cols-[6.5rem_1.3fr_1fr_1fr_7rem]">
+                    <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-center text-xs font-bold ${tierStyle[l.score.tier]}`}>
                       {l.score.score} · {l.score.tier}
                     </span>
                     <span className="min-w-0">

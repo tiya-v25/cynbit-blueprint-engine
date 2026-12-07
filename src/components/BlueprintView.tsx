@@ -66,7 +66,7 @@ export function BlueprintView({ id, createdAt, firstName, company, scope, bluepr
         <div className="max-w-3xl">
           <span className="chip">Project blueprint · {ref}</span>
           <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">
-            {owner}&apos;s <span className="italic text-brand">{service.toLowerCase()}</span> blueprint
+            {owner}&apos;s <span className="italic text-brand">{service}</span> blueprint
           </h1>
           <p className="mt-5 text-[17px] leading-relaxed text-muted">{summary}</p>
           {createdAt && (

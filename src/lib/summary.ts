@@ -12,7 +12,7 @@ import { formatInr, type Blueprint } from "./engine";
 import type { Submission } from "./schema";
 
 export function templateSummary(s: Submission, b: Blueprint): string {
-  const service = SERVICE[s.service].label.toLowerCase();
+  const service = SERVICE[s.service].label;
   const features = s.features.slice(0, 3).map((f) => FEATURE[f].label.toLowerCase());
   const first = s.name.split(" ")[0];
   const scopeLine = features.length ? ` covering ${features.join(", ")}${s.features.length > 3 ? " and more" : ""}` : "";
@@ -24,7 +24,7 @@ export function templateSummary(s: Submission, b: Blueprint): string {
   } else if (b.timelineFit !== "fits") {
     fitLine = ` Hitting "${TIMELINE[s.timeline].label}" means running design and build in parallel or shipping a narrower first release.`;
   }
-  return `${first}, this is a ${b.tier.label.toLowerCase()}: a ${service} for ${s.industry.toLowerCase()}${scopeLine}. We'd expect roughly ${b.weeks.low}–${b.weeks.high} weeks with a team of about ${Math.ceil(b.teamSize)}, in the ${formatInr(b.costInr.low)}–${formatInr(b.costInr.high)} range.${fitLine}`;
+  return `${first}, this is a ${b.tier.label.toLowerCase()}: ${/^[AEIOU]/.test(service) ? "an" : "a"} ${service} project for ${s.industry}${scopeLine}. We'd expect roughly ${b.weeks.low}–${b.weeks.high} weeks with a team of about ${Math.ceil(b.teamSize)}, in the ${formatInr(b.costInr.low)}–${formatInr(b.costInr.high)} range.${fitLine}`;
 }
 
 export async function writeSummary(s: Submission, b: Blueprint): Promise<{ text: string; source: "llm" | "template" }> {

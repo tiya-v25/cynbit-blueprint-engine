@@ -193,7 +193,7 @@ export function Wizard() {
     ) : null;
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1fr_340px]">
+    <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-24 pt-10 lg:grid-cols-[1fr_340px] lg:pb-10">
       <form onSubmit={submit} noValidate className="min-w-0">
         {/* Progress */}
         <ol className="mb-8 grid grid-cols-4 gap-2" aria-label="Progress">
@@ -398,6 +398,18 @@ export function Wizard() {
           )}
         </div>
       </form>
+
+      {/* Mobile: compact live estimate pinned to the bottom so it stays visible while answering. */}
+      {preview && (
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 px-5 py-3 backdrop-blur lg:hidden" aria-hidden>
+          <div className="mx-auto flex max-w-6xl items-center justify-between text-sm">
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-brand">Live estimate</span>
+            <span className="font-display font-extrabold tabular-nums">
+              {preview.weeks.low}–{preview.weeks.high} wks · {formatInr(preview.costInr.low)}–{formatInr(preview.costInr.high)}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Live estimate */}
       <aside className="lg:sticky lg:top-24 lg:self-start" aria-live="polite" aria-label="Live estimate">

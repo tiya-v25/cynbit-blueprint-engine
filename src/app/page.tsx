@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { formatInr } from "@/lib/engine";
+import { SAMPLE_BLUEPRINT as SB } from "@/lib/sample";
 import { ArrowRight, Check, Clock3, Gauge, LayoutDashboard, Share2, Sparkles, X } from "lucide-react";
 
 const before = [
@@ -48,11 +50,11 @@ export default function Home() {
         <div className="card relative p-6" aria-hidden>
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-brand">Sample blueprint</span>
-            <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand">Standard build</span>
+            <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand">{SB.tier.label}</span>
           </div>
           <p className="mt-3 font-display text-xl font-bold">Online ordering for a 12-store retail chain</p>
           <div className="mt-5 grid grid-cols-3 gap-3 text-center">
-            {[["10–15", "weeks"], ["₹8–12L", "budget"], ["3", "people"]].map(([v, l]) => (
+            {[[`${SB.weeks.low}–${SB.weeks.high}`, "weeks"], [`${formatInr(SB.costInr.low)}–${formatInr(SB.costInr.high)}`, "budget"], [`~${Math.ceil(SB.teamSize)}`, "people"]].map(([v, l]) => (
               <div key={l} className="rounded-2xl bg-mist p-3">
                 <div className="font-display text-lg font-extrabold">{v}</div>
                 <div className="text-xs text-muted">{l}</div>
@@ -60,20 +62,20 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-5 space-y-2">
-            {[["Discovery & audit", 8], ["Strategy & blueprinting", 8], ["High-fidelity design", 14], ["Technical implementation", 44], ["Quality & integrity", 12], ["Deployment & evolution", 8]].map(([t, w], i, arr) => {
-              const offset = arr.slice(0, i).reduce((a, x) => a + (x[1] as number), 0);
+            {SB.phases.map((p) => {
+              const total = SB.phases.at(-1)!.endWeek;
               return (
-                <div key={t as string} className="flex items-center gap-3 text-xs">
-                  <span className="w-40 shrink-0 truncate text-muted">{t}</span>
+                <div key={p.key} className="flex items-center gap-3 text-xs">
+                  <span className="w-40 shrink-0 truncate text-muted">{p.title}</span>
                   <span className="relative h-2 flex-1 rounded-full bg-cloud">
-                    <span className="absolute h-2 rounded-full bg-brand" style={{ left: `${offset}%`, width: `${w}%` }} />
+                    <span className="absolute h-2 rounded-full bg-brand" style={{ left: `${(p.startWeek / total) * 100}%`, width: `${((p.endWeek - p.startWeek) / total) * 100}%` }} />
                   </span>
                 </div>
               );
             })}
           </div>
           <div className="mt-5 flex flex-wrap gap-1.5">
-            {["Next.js", "Node.js API", "PostgreSQL", "Razorpay / Stripe", "AWS"].map((s) => (
+            {SB.stack.flatMap((l) => l.items).slice(0, 6).map((s) => (
               <span key={s} className="rounded-full border border-line px-2.5 py-1 text-xs font-medium">{s}</span>
             ))}
           </div>
