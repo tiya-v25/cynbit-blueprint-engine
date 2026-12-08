@@ -2,7 +2,7 @@
 
 An instant, shareable **project blueprint** for [cynbit.in](https://www.cynbit.in), built for the Full Stack Developer Intern technical assessment.
 
-**Live demo:** `<add your Vercel URL>` · **Sample output:** `<your URL>/sample` · **Technical report:** [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md)
+**Live demo:**  https://cynbit-blueprint-engine.vercel.app · **Sample output:** `<your URL>/sample` · **Technical report:** [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md)
 
 ![Blueprint page](docs/screenshots/blueprint.png)
 
